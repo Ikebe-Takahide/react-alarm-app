@@ -1,0 +1,287 @@
+/* =====================
+   Base & Reset
+   ===================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* =====================
+   App Shell
+   ===================== */
+.app {
+  min-height: 100vh;
+  background: #0f0f14;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: #e0e0e8;
+  transition: background 0.3s;
+}
+
+.app.firing {
+  animation: flashBg 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes flashBg {
+  from { background: #0f0f14; }
+  to   { background: #1a0a00; }
+}
+
+/* =====================
+   Container
+   ===================== */
+.container {
+  width: 100%;
+  max-width: 480px;
+  padding: 40px 32px;
+  background: #18181f;
+  border-radius: 24px;
+  border: 1px solid #2a2a38;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+/* =====================
+   Title
+   ===================== */
+.app-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #888;
+  text-transform: uppercase;
+}
+
+/* =====================
+   Clock
+   ===================== */
+.clock-section {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.clock-display {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.clock-digits {
+  font-size: 5rem;
+  font-weight: 700;
+  color: #f0f0f8;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 30px rgba(120, 140, 255, 0.25);
+}
+
+.clock-colon {
+  font-size: 4rem;
+  font-weight: 300;
+  color: #555;
+  padding: 0 2px;
+  animation: blink 1s step-start infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0.2; }
+}
+
+.clock-seconds {
+  font-size: 2.5rem;
+  font-weight: 400;
+  color: #6668aa;
+  align-self: flex-end;
+  margin-bottom: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.date-display {
+  font-size: 0.95rem;
+  color: #555;
+  letter-spacing: 0.05em;
+}
+
+/* =====================
+   Alarm Section
+   ===================== */
+.alarm-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.alarm-label {
+  font-size: 0.85rem;
+  color: #666;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.time-input {
+  font-size: 2rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #c0c0d8;
+  background: #0f0f14;
+  border: 2px solid #2a2a38;
+  border-radius: 12px;
+  padding: 10px 20px;
+  text-align: center;
+  outline: none;
+  cursor: pointer;
+  width: 180px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.time-input:focus,
+.time-input:hover {
+  border-color: #5558cc;
+  box-shadow: 0 0 0 3px rgba(85, 88, 204, 0.18);
+}
+
+/* Chrome/Safari time input color */
+.time-input::-webkit-calendar-picker-indicator {
+  filter: invert(0.5);
+  cursor: pointer;
+}
+
+/* =====================
+   Toggle Button
+   ===================== */
+.toggle-btn {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 12px 36px;
+  border-radius: 50px;
+  border: 2px solid #2a2a38;
+  background: #0f0f14;
+  color: #555;
+  cursor: pointer;
+  transition: all 0.25s;
+  min-width: 140px;
+}
+
+.toggle-btn:hover:not(.disabled) {
+  border-color: #5558cc;
+  color: #aab;
+  box-shadow: 0 0 16px rgba(85, 88, 204, 0.2);
+}
+
+.toggle-btn.active {
+  background: linear-gradient(135deg, #3a3d99, #5558cc);
+  border-color: #7778ee;
+  color: #fff;
+  box-shadow: 0 4px 24px rgba(85, 88, 204, 0.45);
+}
+
+.toggle-btn.disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* =====================
+   Status Badge
+   ===================== */
+.status-badge {
+  font-size: 0.88rem;
+  color: #7778cc;
+  background: rgba(85, 88, 204, 0.1);
+  border: 1px solid rgba(85, 88, 204, 0.25);
+  border-radius: 8px;
+  padding: 8px 16px;
+  text-align: center;
+}
+
+/* =====================
+   Alarm Alert
+   ===================== */
+.alarm-alert {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 120, 40, 0.08);
+  border: 1px solid rgba(255, 140, 60, 0.35);
+  border-radius: 16px;
+  padding: 24px 20px;
+  animation: pulseAlert 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes pulseAlert {
+  from { box-shadow: 0 0 0 0 rgba(255, 120, 40, 0); }
+  to   { box-shadow: 0 0 24px 4px rgba(255, 120, 40, 0.2); }
+}
+
+.alarm-alert-icon {
+  font-size: 2.8rem;
+  animation: shake 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes shake {
+  from { transform: rotate(-12deg); }
+  to   { transform: rotate(12deg); }
+}
+
+.alarm-alert-text {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #ff9955;
+  letter-spacing: 0.05em;
+}
+
+/* =====================
+   Stop Button
+   ===================== */
+.stop-btn {
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 10px 32px;
+  border-radius: 50px;
+  border: none;
+  background: linear-gradient(135deg, #cc4400, #ff6622);
+  color: #fff;
+  cursor: pointer;
+  letter-spacing: 0.1em;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 4px 20px rgba(204, 68, 0, 0.45);
+}
+
+.stop-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 28px rgba(204, 68, 0, 0.6);
+}
+
+.stop-btn:active {
+  transform: scale(0.97);
+}
+
+/* =====================
+   Responsive
+   ===================== */
+@media (max-width: 520px) {
+  .container {
+    margin: 16px;
+    padding: 32px 20px;
+  }
+  .clock-digits {
+    font-size: 3.8rem;
+  }
+  .clock-seconds {
+    font-size: 2rem;
+  }
+}
